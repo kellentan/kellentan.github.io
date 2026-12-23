@@ -2,16 +2,16 @@
 
 Last updated: 2026-12-23
 Status: Maintenance (redesign live; content edits on request)
-Latest log entry: `PROJECT_LOG.md` — 2026-12-23, "Site redesigned, merged via PR #1, and live on GitHub Pages"
+Latest log entry: `PROJECT_LOG.md` — 2026-12-23, "News emojis and logos, About text, and a stale-CSS fix merged to master"
 
 ## 1. Resume Here
 - **Current objective:** Keep refining Kellen Tan Cheng's personal academic/professional website on request (design and content).
-- **Current state (as of 2026-12-23):** The redesign (single-column layout, profile header, News, card-based Publications, `#006FB9` accent) is merged to `master` via PR #1 and served at https://kellentan.github.io. Branch `redesign` is the working branch.
+- **Current state (as of 2026-12-23):** The redesign (single-column layout, profile header, News with emojis and logos, card-based Publications, `#006FB9` accent) is live at https://kellentan.github.io. `master` and `redesign` point at the same commit (this docs update). `redesign` is the working branch; keep it, never delete it.
 - **Next action:** Ask the user for the next change, start the local preview (Section 8), and make the edit on `redesign`. Do not merge to `master` unless the user asks.
 - **Read first:** this file, then the latest entry in `PROJECT_LOG.md`, then `_config.yml` (`author:` block), `_pages/about.md`, and `_data/publications.yml`.
 - **Run from:** the repository root (`kellentan.github.io/`).
 - **Baseline check:** `source .preview/env.sh && bundle exec jekyll build --config _config.yml,.preview/_config.dev.yml -d .preview/_site` → ends with `done in N seconds.` and no errors. (Requires the local toolchain in Section 8.)
-- **Do not modify:** `master` (no merges or pushes without explicit user approval); anything outside the repo folder.
+- **Do not modify:** `master` (no merges or pushes without explicit user approval); do not delete branch `redesign`; nothing outside the repo folder.
 - **Required access:** Git push to `github.com/kellentan/kellentan.github.io` needs a sign-in as the `kellentan` GitHub account, or another account with write access.
 - **Blockers:** None.
 
@@ -37,10 +37,11 @@ Other template pages (talks, teaching, portfolio, blog archives) exist but are n
   - **Education:** two blocks, Princeton (PhD candidate, on leave) and UCLA (B.S.).
   - **Quick links:** 6 icon-only buttons in this order: Google Scholar, GitHub, LinkedIn, Bluesky, X, CV.
   - **Separator:** a soft full-width bottom shadow below the header. There is no card border.
-- **About:** three paragraphs in `_pages/about.md`.
+- **About:** three paragraphs in `_pages/about.md`. The first mentions "artifact generation and editing in PowerPoint scenarios".
 - **News:**
   - **Items:** 15, newest first, from Nov. 2026 back to Aug. 2022. Each is an outlined box.
   - **Dates:** bold, accent-colored and vertically centered, in a fixed 6em column. Wrapped text lines share one indent.
+  - **Endings:** each item ends with an emoji (🥳 🏝️ 🇲🇦 🇮🇳 🇲🇽 🇸🇬) or an inline brand logo (Princeton, IBM ×2, Samsung, Microsoft) instead of a period.
   - **Scrolling:** the list scrolls internally with 5 items visible, and the bottom edge fades while more remain.
 - **Publications:**
   - **Header:** title "Publications" with no underline, then an intro sentence linking to Google Scholar.
@@ -66,6 +67,8 @@ Other template pages (talks, teaching, portfolio, blog archives) exist but are n
 | `assets/css/main.scss` | Sass entry point | Imports `profile-header` and `publications`. |
 | `files/cv.pdf` | CV PDF | Linked from the CV quick link (`author.cv`). |
 | `images/profile_picture.JPG` | Profile photo | 1330×1773 px. |
+| `images/logos/*.svg` | Inline News logos: `princeton.svg` (Wikimedia Commons "Princeton seal.svg", public domain), `ibm.svg` (Simple Icons v12.0.0, CC0), `samsung.svg` (Simple Icons v16.41.0, CC0), `microsoft.svg` (four squares in official colors) | Each file notes its source in a comment and has an emoji-sized built-in `width`/`height`. Logos are their owners' trademarks. IBM and Microsoft were removed from Simple Icons in v13. |
+| `_includes/head.html` | Page `<head>` | The stylesheet link is `main.css?v=<build time>` so each deploy busts browser caches. |
 | `_publications/` | Template sample publication collection | Not used by the Publications page, but still builds pages under `/publication/...`. |
 | `.preview/` | **Local-only** preview toolchain | Ignored via `.git/info/exclude`, never committed (Section 8). |
 
@@ -108,6 +111,11 @@ Other template pages (talks, teaching, portfolio, blog archives) exist but are n
 Rules:
 - The leading bold date is required. The date column assumes labels no wider than "Sept. 2026"; widen `$news-date-width` in `_sass/_profile-header.scss` if needed.
 - Paper titles are linked, never quoted.
+- End each item with an emoji or logo instead of a period. Inline logo syntax (kramdown):
+  ```markdown
+  … at IBM Research ![IBM](/images/logos/ibm.svg){: .news-logo .news-logo--ibm}
+  ```
+  `.news-logo` sizes the image like an emoji (1.05em). The `--ibm` and `--samsung` modifiers shrink the wide wordmarks. A new logo SVG needs a small `width`/`height` on its `<svg>` root as a stale-CSS fallback.
 
 **Page front-matter flags:**
 - `profile_header: true`: show the homepage header.
@@ -165,6 +173,8 @@ Rules:
 | Publications in a data file with official BibTeX | Easy to add papers; accurate citations | 2026-12-23 |
 | News newest first, 5 visible, scrollable | Keeps the homepage short | 2026-12-23 |
 | Icon-only quick links | Keeps 6 links on one row at all widths | 2026-12-23 |
+| News flags stay Unicode emoji, not images | The user accepted that Chrome and Edge on Windows show letter pairs (e.g. "SG") | `PROJECT_LOG.md` 2026-12-23 (second entry) |
+| Versioned stylesheet URL and built-in SVG sizes | Stale cached CSS made logos about 800px wide after a deploy | `PROJECT_LOG.md` 2026-12-23 (second entry) |
 
 ## 11. Validation and Quality Bar
 Before proposing a change, confirm:
@@ -174,18 +184,22 @@ Before proposing a change, confirm:
   - The BibTeX copy button still works.
   - The News list still shows 5 items fully.
   - News text lines still share one left edge.
+  - Every `images/logos/*` file loads.
+- After merging to `master`:
+  - The "pages build and deployment" run for the new `master` commit concludes `success`.
+  - A private window on https://kellentan.github.io shows the change. A normal window may hold cached assets for up to 10 minutes (`max-age=600`).
 
 ## 12. Known Issues and Risks
 - **`_publications/` sample pages:** the template samples still build under `/publication/...`. Nothing links to them.
-- **Handoff files are published:** `PROJECT_CONTEXT.md` and `PROJECT_LOG.md` sit at the repo root and have no front matter. If they reach `master`, Jekyll copies them unchanged onto the site. Add them to `exclude` in `_config.yml` if that's unwanted (Needs confirmation from the user).
-- **Local `master` is stale:** `origin/master` is current.
+- **Handoff files are public:** since the `4634561` merge, https://kellentan.github.io/PROJECT_LOG.md and `/PROJECT_CONTEXT.md` return 200 as raw Markdown. They contain no secrets but do describe local machine paths. To stop publishing them, add both to `exclude` in `_config.yml` (Needs the user's decision).
+- **Flag emoji on Windows:** the Windows emoji font has no country flags. Chrome and Edge on Windows show "MA", "IN", "MX" and "SG" instead; Firefox shows flags. The user accepted this. The fix would be flag images (e.g. Twemoji, CC-BY 4.0).
 - **`.preview/` exists only on this machine.**
 
 ## 13. Next Steps
 - **Required:** none pending. Wait for the user's next request.
 - **Optional, offered to the user and not yet decided:**
+  - Exclude the handoff docs from the Jekyll build (they are now public).
   - Delete the unused `_publications/` samples.
-  - Exclude the handoff docs from the Jekyll build.
   - Tone down blue links in News (underline only).
   - Normalize "May." to "May".
   - Add the Chinese name to the top bar.

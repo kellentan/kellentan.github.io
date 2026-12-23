@@ -113,3 +113,81 @@ The redesign is live. `redesign` was fast-forwarded to `38c999c` and is the work
 ### References
 - PR: https://github.com/kellentan/kellentan.github.io/pull/1 (created 2026-12-23T08:45Z, merged)
 - Commits: `228838a` (redesign), `38c999c` (merge on `master`)
+
+## 2026-12-23 — News emojis and logos, About text, and a stale-CSS fix merged to master
+
+Session window: about 2026-12-23T09:10Z – 09:30Z. Same Copilot CLI session `ed9889ba-181b-4ed9-a536-3aa3733ef15a`.
+
+### Objective
+Apply small content and visual updates on `redesign`, record them in these handoff docs, and merge them into `master`. The user approved merging into `master` and keeping `redesign`.
+
+### Work Completed
+1. **About:** the first paragraph now ends "…artifact generation and editing in PowerPoint scenarios." In the second paragraph, "usage of language/foundation models" became "use of foundation models".
+2. **News:** each item's final period was replaced by the emoji or logo the user chose:
+
+   | Item | Ending |
+   |---|---|
+   | Nov. 2026, Sept. 2026, Nov. 2024, May 2024 | 🥳 |
+   | Mar. 2026, Dec. 2025 | 🇲🇦 |
+   | Oct. 2025 (IJCNLP-AACL) | 🇮🇳 |
+   | Oct. 2024 | 🏝️ |
+   | Mar. 2024 | 🇲🇽 |
+   | Oct. 2023 | 🇸🇬 |
+   | Oct. 2025 (Microsoft) | Microsoft logo |
+   | May 2025, Jun. 2024 | IBM logo |
+   | Jan. 2025 | Samsung logo |
+   | Aug. 2022 | Princeton logo |
+
+3. **Logos:** Unicode has no characters for these brands, so they are SVG files in `images/logos/`, shown inline with `.news-logo` styles.
+   - **Princeton:** the official shield, from Wikimedia Commons "File:Princeton seal.svg" (public domain).
+   - **IBM:** Simple Icons v12.0.0 (CC0). IBM was removed from Simple Icons in v13, and the `@latest` CDN path served a stale copy, so the last version that included it was pinned.
+   - **Samsung:** Simple Icons v16.41.0 (CC0).
+   - **Microsoft:** the four squares in official colors, built by hand because Microsoft was also removed in v13.
+   - **Sizing:** the wide wordmarks have tightened view boxes and are rendered shorter.
+4. **First merge:** committed `7535928`, merged `redesign` into `master` as `4634561` (`--no-ff`) and pushed. GitHub Pages run #359 succeeded at 09:17:10Z.
+5. **Stale-CSS fix:** after the deploy, the user's normal browser window showed the logos very large; a private window looked fine.
+   - **Cause:** `main.css` has a fixed URL and is cached for 10 minutes (`max-age=600`). A browser holding the old CSS drew the new SVGs at their default size, measured at about 829px wide.
+   - **Fix** (commit `4e5307b`): the stylesheet link in `_includes/head.html` now ends in `?v={{ site.time | date: '%s' }}`, and each logo `<svg>` has an emoji-sized built-in `width`/`height`.
+6. **Docs:** updated both handoff docs and fast-forwarded `master` to `redesign` so the two branches point at the same commit. `redesign` was kept.
+
+### Files Changed
+| Path | Change |
+|---|---|
+| `_pages/about.md` | Updated: About paragraphs 1–2; News item endings |
+| `_sass/_profile-header.scss` | Updated: `.news-logo` styles |
+| `images/logos/princeton.svg`, `ibm.svg`, `samsung.svg`, `microsoft.svg` | Created; later updated with built-in sizes |
+| `_includes/head.html` | Updated: versioned stylesheet URL |
+| `PROJECT_CONTEXT.md`, `PROJECT_LOG.md` | Updated |
+
+### Decisions
+- **Decision:** keep flags as Unicode emoji.
+  **Rationale:** the user's choice after being told that Chrome and Edge on Windows show letter pairs instead of flags.
+- **Decision:** bust caches with a per-build query string, and give the SVGs built-in sizes.
+  **Rationale:** stops cached old CSS from breaking new markup after a deploy.
+
+### Validation
+- **Production builds** (`JEKYLL_ENV=production`): succeeded, with all 4 logos copied to `images/logos/`.
+- **Local preview checks:**
+  - All logos load.
+  - News still shows exactly 5 items at 1192px and 492px wide, with no horizontal overflow.
+  - Rendered logo sizes: Microsoft 19×19, IBM 38×14, Samsung 73×11, Princeton 15×19 px.
+- **Live site after `4634561`:**
+  - Pages run #359 concluded `success`.
+  - The live HTML includes the logos and the new About text.
+  - The live CSS contains the `.news-logo` rules.
+  - A fresh browser profile rendered the logos at the expected sizes. Without CSS they rendered about 829px wide, which reproduced the bug.
+- **After the fix:**
+  - The local stylesheet link is `main.css?v=<digits>` and returns 200.
+  - Without CSS, the logos render 20×20, 37×14, 72×11 and 16×20 px. With CSS the sizes are unchanged.
+- **Not yet verified:** the deploy of the final fast-forwarded `master` commit. See Follow-Ups.
+
+### Outcome
+`master` and `redesign` both point at the commit that adds this entry. It contains `7535928`, `4634561`, `4e5307b` and the docs update. Branch `redesign` is kept.
+
+### Issues and Follow-Ups
+- Confirm that the Pages run for the final `master` commit succeeds and that a normal browser window shows correctly sized logos.
+- The handoff docs are now publicly served at the site root. Ask the user whether to add them to `exclude` in `_config.yml`.
+
+### References
+- Commits: `7535928`, `4634561` (merge), `4e5307b`
+- GitHub Pages run #359: https://github.com/kellentan/kellentan.github.io/actions/runs/51295725103
