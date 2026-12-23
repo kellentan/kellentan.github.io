@@ -101,10 +101,16 @@ $youtube-color              : #bb0000;
 $xing-color                 : #006567;
 
 
+/* theme accent: change $accent-color to re-theme the site; shades are derived from it */
+$accent-color               : #006FB9;
+$accent-tint                : mix(#fff, $accent-color, 85%);  // soft backgrounds
+// text/icons: light accents (e.g. mint) are too faint on white, so darken them; dark-enough accents are used as-is
+$accent-dark                : if(lightness($accent-color) > 55%, mix(#000, $accent-color, 55%), $accent-color);
+
 /* links */
-$link-color                 : $info-color;
+$link-color                 : $accent-dark;
 $link-color-hover           : mix(#000, $link-color, 25%);
-$link-color-visited         : mix(#fff, $link-color, 25%);
+$link-color-visited         : $link-color;
 $masthead-link-color        : $primary-color;
 $masthead-link-color-hover  : mix(#000, $primary-color, 25%);
 
@@ -135,6 +141,7 @@ $x-large                    : 1280px !default;
 $right-sidebar-width-narrow : 200px !default;
 $right-sidebar-width        : 300px !default;
 $right-sidebar-width-wide   : 400px !default;
+$content-max-width          : 900px !default; // single-column width shared by masthead and #main
 
 $susy: (
   columns: 12,

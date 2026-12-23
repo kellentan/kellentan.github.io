@@ -1,0 +1,152 @@
+# Publications shown on /publications/, grouped by `year` (newest first, in file order within a year).
+# Fields: title, authors (list; names in `highlight_authors` on the page are bolded), venue, year, url, bibtex.
+
+- title: "Compact Language Models with Iterative Text Refinement for Health Dialogue Summarization"
+  authors: ["Kellen Tan Cheng", "Ganesh Ramesh", "Nafiul Rashid", "Geoffrey Jay Tso", "Jilong Kuang"]
+  venue: "EACL 2026 Main Conference Proceedings (Oral)"
+  year: 2026
+  url: "https://aclanthology.org/2026.eacl-long.105/"
+  bibtex: |
+    @inproceedings{cheng-etal-2026-compact,
+        title = "Compact Language Models with Iterative Text Refinement for Health Dialogue Summarization",
+        author = "Cheng, Kellen Tan  and
+          Ramesh, Ganesh  and
+          Rashid, Nafiul  and
+          Tso, Geoffrey Jay  and
+          Kuang, Jilong",
+        editor = "Demberg, Vera  and
+          Inui, Kentaro  and
+          Marquez, Llu{\'i}s",
+        booktitle = "Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+        month = mar,
+        year = "2026",
+        address = "Rabat, Morocco",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2026.eacl-long.105/",
+        doi = "10.18653/v1/2026.eacl-long.105",
+        pages = "2340--2363",
+        ISBN = "979-8-89176-380-7"
+    }
+
+- title: "STAR: Self-Automated Back-Querying for Production Data Generation"
+  authors: ["Kellen Tan Cheng", "Anna Lisa Gentile", "Chad DeLuca", "Guang-Jie Ren"]
+  venue: "IJCNLP-AACL 2025 Main Conference Proceedings"
+  year: 2025
+  url: "https://aclanthology.org/2025.ijcnlp-long.9/"
+  bibtex: |
+    @inproceedings{cheng-etal-2025-star,
+        title = "{STAR}: Self-Automated Back-Querying for Production Data Generation",
+        author = "Cheng, Kellen Tan  and
+          Gentile, Anna Lisa  and
+          DeLuca, Chad  and
+          Ren, Guang-Jie",
+        editor = "Inui, Kentaro  and
+          Sakti, Sakriani  and
+          Wang, Haofen  and
+          Wong, Derek F.  and
+          Bhattacharyya, Pushpak  and
+          Banerjee, Biplab  and
+          Ekbal, Asif  and
+          Chakraborty, Tanmoy  and
+          Singh, Dhirendra Pratap",
+        booktitle = "Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the {A}sia-Pacific Chapter of the {A}ssociation for {C}omputational {L}inguistics",
+        month = dec,
+        year = "2025",
+        address = "Mumbai, India",
+        publisher = "The Asian Federation of Natural Language Processing and The Association for Computational Linguistics",
+        url = "https://aclanthology.org/2025.ijcnlp-long.9/",
+        doi = "10.18653/v1/2025.ijcnlp-long.9",
+        pages = "133--148",
+        ISBN = "979-8-89176-298-5"
+    }
+
+- title: "OneShield - the Next Generation of LLM Guardrails"
+  authors: ["Chad DeLuca", "Anna Lisa Gentile", "Shubhi Asthana", "Bing Zhang", "Pawan Chowdhary", "Kellen Cheng", "Basel Shbita", "Pengyuan Li", "Guang-Jie Ren", "Sandeep Gopisetty"]
+  venue: "arXiv"
+  year: 2025
+  url: "https://arxiv.org/pdf/2507.21170"
+  bibtex: |
+    @misc{deluca2025oneshieldgenerationllm,
+          title={OneShield -- the Next Generation of LLM Guardrails}, 
+          author={Chad DeLuca and Anna Lisa Gentile and Shubhi Asthana and Bing Zhang and Pawan Chowdhary and Kellen Cheng and Basel Shbita and Pengyuan Li and Guang-Jie Ren and Sandeep Gopisetty},
+          year={2025},
+          eprint={2507.21170},
+          archivePrefix={arXiv},
+          primaryClass={cs.CR},
+          url={https://arxiv.org/abs/2507.21170}, 
+    }
+
+- title: "Don't Be My Doctor! Recognizing Healthcare Advice in Large Language Models"
+  authors: ["Kellen Tan Cheng", "Anna Lisa Gentile", "Pengyuan Li", "Chad DeLuca", "Guang-Jie Ren"]
+  venue: "EMNLP 2024 Industry Track Proceedings"
+  year: 2024
+  url: "https://aclanthology.org/2024.emnlp-industry.72/"
+  bibtex: |
+    @inproceedings{cheng-etal-2024-dont,
+        title = "Don{'}t be my Doctor! Recognizing Healthcare Advice in Large Language Models",
+        author = "Cheng, Kellen Tan  and
+          Gentile, Anna Lisa  and
+          Li, Pengyuan  and
+          DeLuca, Chad  and
+          Ren, Guang-Jie",
+        editor = "Dernoncourt, Franck  and
+          Preo{\c{t}}iuc-Pietro, Daniel  and
+          Shimorina, Anastasia",
+        booktitle = "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+        month = nov,
+        year = "2024",
+        address = "Miami, Florida, US",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2024.emnlp-industry.72/",
+        doi = "10.18653/v1/2024.emnlp-industry.72",
+        pages = "970--980"
+    }
+
+- title: "No Context Needed: Contextual Quandary in Idiomatic Reasoning with Pre-Trained Language Models"
+  authors: ["Kellen Tan Cheng", "Suma Bhat"]
+  venue: "NAACL 2024 Main Conference Proceedings"
+  year: 2024
+  url: "https://aclanthology.org/2024.naacl-long.272/"
+  bibtex: |
+    @inproceedings{cheng-bhat-2024-context,
+        title = "No Context Needed: Contextual Quandary In Idiomatic Reasoning With Pre-Trained Language Models",
+        author = "Cheng, Kellen Tan  and
+          Bhat, Suma",
+        editor = "Duh, Kevin  and
+          Gomez, Helena  and
+          Bethard, Steven",
+        booktitle = "Proceedings of the 2024 Conference of the {N}orth {A}merican Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)",
+        month = jun,
+        year = "2024",
+        address = "Mexico City, Mexico",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2024.naacl-long.272/",
+        doi = "10.18653/v1/2024.naacl-long.272",
+        pages = "4863--4880"
+    }
+
+- title: "IEKG: A Commonsense Knowledge Graph for Idiomatic Expressions"
+  authors: ["Ziheng Zeng", "Kellen Tan Cheng", "Srihari Venkat Nanniyur", "Jianing Zhou", "Suma Bhat"]
+  venue: "EMNLP 2023 Main Conference Proceedings"
+  year: 2023
+  url: "https://aclanthology.org/2023.emnlp-main.881/"
+  bibtex: |
+    @inproceedings{zeng-etal-2023-iekg,
+        title = "{IEKG}: A Commonsense Knowledge Graph for Idiomatic Expressions",
+        author = "Zeng, Ziheng  and
+          Cheng, Kellen Tan  and
+          Nanniyur, Srihari Venkat  and
+          Zhou, Jianing  and
+          Bhat, Suma",
+        editor = "Bouamor, Houda  and
+          Pino, Juan  and
+          Bali, Kalika",
+        booktitle = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+        month = dec,
+        year = "2023",
+        address = "Singapore",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2023.emnlp-main.881/",
+        doi = "10.18653/v1/2023.emnlp-main.881",
+        pages = "14243--14264"
+    }

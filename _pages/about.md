@@ -1,8 +1,8 @@
 ---
 permalink: /
-title: "Biography"
-excerpt: "Biography"
-author_profile: true
+title: "About"
+excerpt: "About"
+profile_header: true
 redirect_from: 
   - /about/
   - /about.html
@@ -15,6 +15,27 @@ I am a Member of Technical Staff at Microsoft. I work on post-training and data 
 My research interests are broadly in post-training, data generation, and data quality. Some areas I have previously worked on include figurative language reasoning, context-aware reasoning, data synthesis, as well as multi-agent frameworks. I am drawn towards simple, effective, and reproducible approaches that can deepen our understanding and usage of language/foundation models.
 
 Previously, I have been fortunate to intern at IBM Research (Summer 2024, Summer 2025) under the mentorship of [Dr. Anna Lisa Gentile](https://anligentile.github.io/), as well as at Samsung Research America (Spring 2025) under the mentorship of [Dr. Ganesh Ramesh](https://ganeshramesh.github.io/). I received my M.A. and was a PhD candidate (on-leave) in Electrical and Computer Engineering (ECE) at Princeton University. Before that, I received my B.S. in Electrical Engineering at UCLA, where I was grateful to be mentored by [Prof. Fabien Scalzo](https://web.cs.ucla.edu/~fab/). 
+
+## News
+
+- **Nov. 2026** Our work on PowerPoint in [MAI Work Flash](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/) is announced at Microsoft Ignite.
+- **Sept. 2026** Our patent [Guard Railing of a Large Language Model using Production Data Augmentation](https://patents.google.com/patent/US20260268157A1/en) was published.
+- **Mar. 2026** Served as session chair for Medical and Health Applications at EACL 2026.
+- **Dec. 2025** [Compact Language Models with Iterative Text Refinement for Health Dialogue Summarization](https://aclanthology.org/2026.eacl-long.105/) was accepted to EACL 2026.
+- **Oct. 2025** Joined Microsoft as an Applied Scientist II.
+- **Oct. 2025** [STAR: Self-Automated Back-Querying for Production Data Generation](https://aclanthology.org/2025.ijcnlp-long.9/) was accepted to IJCNLP-AACL 2025.
+- **May. 2025** Started my internship at IBM Research.
+- **Jan. 2025** Started my internship at Samsung Research America.
+- **Nov. 2024** Received my MA degree from Princeton University.
+- **Oct. 2024** [Don't Be My Doctor! Recognizing Healthcare Advice in Large Language Models](https://aclanthology.org/2024.emnlp-industry.72/) was accepted to EMNLP 2024.
+- **Jun. 2024** Started my internship at IBM Research.
+- **May. 2024** Passed my PhD qualifying exam.
+- **Mar. 2024** [No Context Needed: Contextual Quandary in Idiomatic Reasoning with Pre-Trained Language Models](https://aclanthology.org/2024.naacl-long.272/) was accepted to NAACL 2024.
+- **Oct. 2023** [IEKG: A Commonsense Knowledge Graph for Idiomatic Expressions](https://aclanthology.org/2023.emnlp-main.881/) was accepted to EMNLP 2023.
+- **Aug. 2022** Started my PhD program at Princeton University.
+{: .news-list}
+
+{% include news-scroll.html visible=5 %}
 
 <!-- *Currently, I am on-leave from Princeton University. I am actively seeking research positions in either industry or academia. Please feel free to reach out if you would like to connect!*
 
