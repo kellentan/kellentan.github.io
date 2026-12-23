@@ -1,0 +1,33 @@
+{% comment %}
+  Makes the preceding `.news-list` scrollable, sized to show `include.visible` items in full
+  plus a faded peek of the next one. Usage: {% include news-scroll.html visible=5 %}
+{% endcomment %}
+<script>
+  (function () {
+    var list = document.querySelector(".news-list");
+    if (!list) return;
+    var visible = {{ include.visible | default: 5 }};
+
+    function update() {
+      var more = list.scrollTop + list.clientHeight < list.scrollHeight - 2;
+      list.classList.toggle("has-more", more);
+    }
+
+    function fit() {
+      var items = list.children;
+      if (items.length <= visible) {
+        list.classList.remove("is-scrollable");
+        list.style.maxHeight = "";
+      } else {
+        var peek = parseFloat(getComputedStyle(list).fontSize) * 2;
+        list.classList.add("is-scrollable");
+        list.style.maxHeight = items[visible].offsetTop + peek + "px";
+      }
+      update();
+    }
+
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", fit);
+    fit();
+  })();
+</script>

@@ -1,0 +1,191 @@
+/* ==========================================================================
+   HOMEPAGE: profile header (photo + name, blurb, links) and news list
+   ========================================================================== */
+
+.profile-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  margin-bottom: 2.5em;
+  padding-bottom: 1.75em;
+
+  // only a soft shadow along the bottom edge, spanning the full column width
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0));
+    pointer-events: none;
+  }
+
+  @include breakpoint($medium) {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.25em;
+  }
+
+  &__photo {
+    flex: 0 0 auto;
+    width: 160px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid $accent-color;
+
+    @include breakpoint($medium) {
+      width: 210px;
+    }
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: $header-font-family;
+    font-size: $type-size-2;
+    font-weight: bold;
+    line-height: 1.15;
+    margin-bottom: 0.3em;
+  }
+
+  &__name-native {
+    white-space: nowrap;
+  }
+
+  &__meta {
+    margin: 0 0 0.6em;
+    font-size: 1.1em;
+    line-height: 1.4;
+
+    span {
+      white-space: nowrap;
+    }
+  }
+
+  &__sep {
+    display: none;
+    margin: 0 0.45em;
+    color: $gray;
+
+    @include breakpoint($medium) {
+      display: inline;
+    }
+  }
+
+  &__location {
+    display: block;
+    color: $gray;
+
+    @include breakpoint($medium) {
+      display: inline;
+    }
+
+    .fa-location-dot {
+      margin-right: 0.2em;
+    }
+  }
+
+  &__education {
+    margin: 0 0 1.25em;
+  }
+
+  &__affiliation {
+    margin: 0 0 0.6em;
+    color: $gray;
+    line-height: 1.5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__blurb p {
+    margin: 0 0 1em;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.05em;
+
+    li {
+      margin: 0;
+    }
+
+    // icon-only square buttons
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1em;
+      height: 2.1em;
+      border: 1px solid $accent-color;
+      border-radius: 8px;
+      color: $text-color;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: $accent-tint;
+      }
+
+      // Academicons glyphs render smaller than Font Awesome ones; scale up to match
+      .ai {
+        font-size: 1.2em;
+      }
+    }
+  }
+}
+
+/* News list on the homepage: each item is an outlined card */
+.page__content .news-list {
+  position: relative; // offsetTop of items is measured relative to the list (see news-scroll.html)
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+
+  // set by _includes/news-scroll.html: fixed height with inner scrolling
+  &.is-scrollable {
+    max-height: 22em; // fallback; the script sizes it to N visible items
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  // fade out the bottom edge while there is more to scroll
+  &.has-more {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2em), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2em), transparent);
+  }
+
+  // The leading **date** sits in its own column (vertically centred), so wrapped text lines share one indent.
+  $news-date-width: 6em; // widest label ("Sept. 2026") plus a gap
+
+  li {
+    position: relative;
+    margin: 0 0 0.6em;
+    padding: 0.6em 1em 0.6em calc(1em + #{$news-date-width});
+    border: 1px solid $accent-color;
+    border-radius: 8px;
+
+    // out of the text flow, so the space after the date is dropped as leading whitespace
+    > strong:first-child {
+      position: absolute;
+      top: 50%;
+      left: 1em;
+      transform: translateY(-50%);
+      color: $accent-dark;
+      white-space: nowrap;
+    }
+  }
+}
