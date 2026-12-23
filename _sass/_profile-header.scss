@@ -189,3 +189,16 @@
     }
   }
 }
+
+/* Inline brand logos at the end of News items (images/logos/*.svg), sized to sit like an emoji */
+.page__content .news-list img.news-logo {
+  display: inline-block;
+  height: 1.05em;
+  width: auto;
+  margin: 0 0 0 0.1em;
+  vertical-align: -0.18em;
+}
+
+// wide wordmarks: shorter so their visual weight matches the square logos
+.page__content .news-list img.news-logo--ibm { height: 0.8em; vertical-align: -0.05em; }
+.page__content .news-list img.news-logo--samsung { height: 0.62em; vertical-align: 0.02em; }
